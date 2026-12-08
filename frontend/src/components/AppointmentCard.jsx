@@ -1,0 +1,5 @@
+const badgeClass = { booked:'blue', 'checked-in':'teal', 'in-consultation':'orange', completed:'green', cancelled:'grey' };
+const formatDate = value => { const d = new Date(value); return Number.isNaN(d.getTime()) ? '—' : d.toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric', timeZone:'UTC' }); };
+export default function AppointmentCard({ appointmentNo, doctorName, date, timeSlot, visitType, status, fee, onCancel }) {
+ return <article className="patient-appointment-card"><div className="card-top"><span className="appointment-number">{appointmentNo}</span><span className={`badge ${badgeClass[status] || 'grey'}`}>{status}</span></div><h3>{doctorName || 'Doctor'}</h3><div className="appointment-meta"><span>▦ {formatDate(date)}</span><span>◷ {timeSlot}</span></div><div className="card-footer"><span>{visitType === 'video' ? 'Video consultation' : 'In-person visit'} {visitType === 'video' && <span className="video-tag">VIDEO</span>}</span><strong>₹{fee}</strong></div>{status === 'booked' && <button className="cancel-button" onClick={() => onCancel?.(appointmentNo)}>Cancel appointment</button>}</article>;
+}
